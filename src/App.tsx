@@ -25,7 +25,8 @@ function App() {
       <section aria-label="説明">
         <p>DNSの説明用のテキスト</p>
       </section>
-
+      <Button variant="contained" disabled>前へ</Button>
+      <Button variant="contained" >次へ</Button>
 
     </main>
   )
