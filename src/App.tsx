@@ -1,4 +1,5 @@
 import FormControl from "@mui/material/FormControl";
+import Button from "@mui/material/Button";
 
 function App() {
   return (
@@ -12,7 +13,9 @@ function App() {
       <FormControl style={{ margin: '16px 0' }} >
         <select aria-label="ステップ選択" style={{ width: '100%' }}>
           <optgroup label="DNS">
-            <option>DNS：キャッシュDNSサーバ</option>
+            <option>DNS：キャッシュDNSサーバにIPアドレスを問い合わせる</option>
+            <option>DNS：ルートネームサーバに問い合わせる</option>
+
           </optgroup>
         </select>
       </FormControl>
@@ -20,7 +23,7 @@ function App() {
           <figcaption><b>figure用の画像</b></figcaption>
       </figure>
       <section role="region" aria-label="説明">
-        <p>説明用のテキスト</p>
+        <p>DNSの説明用のテキスト</p>
         </section>
     </main>
   )
