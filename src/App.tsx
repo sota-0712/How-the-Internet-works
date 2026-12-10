@@ -5,7 +5,7 @@ function App() {
   return (
     <main style={{ maxWidth: 720, margin: '0 auto', padding: '32px 16px' }}>
       <h1>インターネットの仕組み</h1>
-      <h3>https://example.com を開く</h3>
+      <h2>https://example.com を開く</h2>
       <p style={{ color: 'var(--text-muted)' }}>
         ブラウザでURLを開いたとき、各レイヤーで何が起きているかを同じ瞬間で見比べるアプリです。
       </p>
@@ -20,11 +20,14 @@ function App() {
         </select>
       </FormControl>
       <figure>
-          <figcaption><b>figure用の画像</b></figcaption>
+        <figcaption><b>figure用の画像</b></figcaption>
       </figure>
-      <section role="region" aria-label="説明">
+      <section aria-label="説明">
         <p>DNSの説明用のテキスト</p>
-        </section>
+      </section>
+      <Button variant="contained" disabled>前へ</Button>
+      <Button variant="contained" >次へ</Button>
+
     </main>
   )
 }
