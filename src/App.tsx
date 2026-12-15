@@ -6,16 +6,50 @@ import { useState } from "react";
 interface Step {
   stepName: string;
   index: number;
-  // figure: string;
-  // description:string;
+  figure: string;
+  description: string;
 }
 const stepDNS: Step[] = [
-  { stepName: "DNS：キャッシュDNSサーバにIPアドレスを問い合わせる", index: 0 },
-  { stepName: "DNS：ルートネームサーバに問い合わせる", index: 1 }
+  {
+    stepName: "DNS：キャッシュDNSサーバにIPアドレスを問い合わせる",
+    index: 0,
+    figure: "https://react.dev/images/docs/scientists/MK3eW3Am.jpg",
+    description: "キャッシュDNSサーバに、IPアドレスを問い合わせます。"
+  },
+  {
+    stepName: "DNS：ルートネームサーバに問い合わせる",
+    index: 1,
+    figure: "https://react.dev/images/docs/scientists/MK3eW3Am.jpg",
+    description: "キャッシュDNSサーバにIPアドレスが無いと、キャッシュDNSサーバはルートネームサーバに問い合わせます。"
+  }
 ];
 
+const stepTCP: Step[] = [
+  {
+    stepName: "TCP：コネクション確立",
+    index: 2,
+    figure: "https://react.dev/images/docs/scientists/MK3eW3Am.jpg",
+    description: "TCPコネクションが確立されます。"
+  }
+];
+
+const stepTLS: Step[] = [
+  {
+    stepName: "TLS：接続開始",
+    index: 3,
+    figure: "https://react.dev/images/docs/scientists/MK3eW3Am.jpg",
+    description: "クライアントがサーバーへ ClientHello を送信します。"
+  }
+];
+
+
 const stepResponse: Step[] = [
-  { stepName: "描画：トップページが表示される", index: 2 }
+  {
+    stepName: "描画：トップページが表示される",
+    index: 4,
+    figure: "https://react.dev/images/docs/scientists/MK3eW3Am.jpg",
+    description: "見たいページが表示されます。"
+  }
 ];
 
 interface Stage {
@@ -26,7 +60,9 @@ interface Stage {
 
 const stages: Stage[] = [
   { stageName: "DNS", steps: stepDNS, index: 0 },
-  { stageName: "描画", steps: stepResponse, index: 1 }
+  { stageName: "TCP", steps: stepTCP, index: 1 },
+  { stageName: "TLS", steps: stepTLS, index: 2 },
+  { stageName: "描画", steps: stepResponse, index: 3 }
 ];
 
 
@@ -48,7 +84,7 @@ const stageItems = stages.map(stage =>
 
 function App() {
 
-const [step, setStep] = useState(0);
+  const [step, setStep] = useState(0);
 
   function handleStepChange(e: React.ChangeEvent<HTMLSelectElement>) {
     setStep(Number(e.target.value));
@@ -56,12 +92,17 @@ const [step, setStep] = useState(0);
 
   function nextButton() {
     if (step < allSteps.length - 1) {
-      return <Button variant="contained" >次へ</Button>;
+      return <Button variant="contained" onClick={() => setStep (step + 1)}>次へ</Button>;
     }
     return <Button variant="contained" disabled>次へ</Button>;
   }
 
-
+  function prevButton() {
+    if (step > 0) {
+      return <Button variant="contained" onClick={() => setStep (step - 1)}>前へ</Button>;
+    }
+    return <Button variant="contained" disabled>前へ</Button>;
+  }
 
   return (
     <main style={{ maxWidth: 720, margin: '0 auto', padding: '32px 16px' }}>
@@ -72,17 +113,17 @@ const [step, setStep] = useState(0);
       </p>
 
       <FormControl style={{ margin: '16px 0' }} >
-        <select aria-label="ステップ選択" style={{ width: '100%' }} onChange={handleStepChange}>
+        <select aria-label="ステップ選択" style={{ width: '100%' }} value={step} onChange={handleStepChange}>
           {stageItems}
         </select>
       </FormControl>
       <figure>
-        <figcaption><b>figure用の画像</b></figcaption>
+        <img src={allSteps[step].figure} />
       </figure>
       <section aria-label="説明">
-        <p>DNSの説明用のテキスト</p>
+        <p>{allSteps[step].description}</p>
       </section>
-      <Button variant="contained" disabled>前へ</Button>
+      {prevButton()}
       {nextButton()}
     </main>
   )
