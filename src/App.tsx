@@ -6,16 +6,31 @@ import { useState } from "react";
 interface Step {
   stepName: string;
   index: number;
-  // figure: string;
-  // description:string;
+  figure: string;
+  description: string;
 }
 const stepDNS: Step[] = [
-  { stepName: "DNS：キャッシュDNSサーバにIPアドレスを問い合わせる", index: 0 },
-  { stepName: "DNS：ルートネームサーバに問い合わせる", index: 1 }
+  {
+    stepName: "DNS：キャッシュDNSサーバにIPアドレスを問い合わせる",
+    index: 0,
+    figure: "https://react.dev/images/docs/scientists/MK3eW3Am.jpg",
+    description: "キャッシュDNSサーバに、IPアドレスを問い合わせます。"
+  },
+  {
+    stepName: "DNS：ルートネームサーバに問い合わせる",
+    index: 1,
+    figure: "https://react.dev/images/docs/scientists/MK3eW3Am.jpg",
+    description: "キャッシュDNSサーバにIPアドレスが無いと、キャッシュDNSサーバはルートネームサーバに問い合わせます。"
+  }
 ];
 
 const stepResponse: Step[] = [
-  { stepName: "描画：トップページが表示される", index: 2 }
+  {
+    stepName: "描画：トップページが表示される",
+    index: 2,
+    figure: "https://react.dev/images/docs/scientists/MK3eW3Am.jpg",
+    description: "見たいページが表示されます。"
+  }
 ];
 
 interface Stage {
@@ -48,7 +63,7 @@ const stageItems = stages.map(stage =>
 
 function App() {
 
-const [step, setStep] = useState(0);
+  const [step, setStep] = useState(0);
 
   function handleStepChange(e: React.ChangeEvent<HTMLSelectElement>) {
     setStep(Number(e.target.value));
@@ -77,10 +92,10 @@ const [step, setStep] = useState(0);
         </select>
       </FormControl>
       <figure>
-        <figcaption><b>figure用の画像</b></figcaption>
+        <img src= {allSteps[step].figure}/>
       </figure>
       <section aria-label="説明">
-        <p>DNSの説明用のテキスト</p>
+        <p>{allSteps[step].description}</p>
       </section>
       <Button variant="contained" disabled>前へ</Button>
       {nextButton()}
