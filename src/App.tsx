@@ -1,7 +1,68 @@
 import FormControl from "@mui/material/FormControl";
 import Button from "@mui/material/Button";
+import { useState } from "react";
+
+
+interface Step {
+  stepName: string;
+  index: number;
+  // figure: string;
+  // description:string;
+}
+const stepDNS: Step[] = [
+  { stepName: "DNS：キャッシュDNSサーバにIPアドレスを問い合わせる", index: 0 },
+  { stepName: "DNS：ルートネームサーバに問い合わせる", index: 1 }
+];
+
+const stepResponse: Step[] = [
+  { stepName: "描画：トップページが表示される", index: 2 }
+];
+
+interface Stage {
+  stageName: string;
+  steps: Step[];
+  index: number;
+}
+
+const stages: Stage[] = [
+  { stageName: "DNS", steps: stepDNS, index: 0 },
+  { stageName: "描画", steps: stepResponse, index: 1 }
+];
+
+
+const allSteps = stages.flatMap(stage => stage.steps);
+
+const stageItems = stages.map(stage =>
+  <optgroup
+    key={stage.index}
+    label={stage.stageName}
+  >
+    {stage.steps.map(step =>
+      <option
+        key={step.index}
+        value={step.index}
+      >{step.stepName}</option>
+    )}
+  </optgroup>
+);
 
 function App() {
+
+const [step, setStep] = useState(0);
+
+  function handleStepChange(e: React.ChangeEvent<HTMLSelectElement>) {
+    setStep(Number(e.target.value));
+  }
+
+  function nextButton() {
+    if (step < allSteps.length - 1) {
+      return <Button variant="contained" >次へ</Button>;
+    }
+    return <Button variant="contained" disabled>次へ</Button>;
+  }
+
+
+
   return (
     <main style={{ maxWidth: 720, margin: '0 auto', padding: '32px 16px' }}>
       <h1>インターネットの仕組み</h1>
@@ -11,12 +72,8 @@ function App() {
       </p>
 
       <FormControl style={{ margin: '16px 0' }} >
-        <select aria-label="ステップ選択" style={{ width: '100%' }}>
-          <optgroup label="DNS">
-            <option>DNS：キャッシュDNSサーバにIPアドレスを問い合わせる</option>
-            <option>DNS：ルートネームサーバに問い合わせる</option>
-
-          </optgroup>
+        <select aria-label="ステップ選択" style={{ width: '100%' }} onChange={handleStepChange}>
+          {stageItems}
         </select>
       </FormControl>
       <figure>
@@ -26,8 +83,7 @@ function App() {
         <p>DNSの説明用のテキスト</p>
       </section>
       <Button variant="contained" disabled>前へ</Button>
-      <Button variant="contained" >次へ</Button>
-
+      {nextButton()}
     </main>
   )
 }
