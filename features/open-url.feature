@@ -1,7 +1,5 @@
 # Discovery: docs/discovery/open-url.md
 # ステップ定義は features/steps/open-url.steps.ts にある。
-# 画面の実装がまだないため、各シナリオに @wip を付けて bddgen の対象から外している。
-# 1シナリオずつ @wip を外して赤を確認し、実装して緑にしてからマージする。
 Feature: URLを開いてから画面が出るまでをステップごとに追う
   1〜5年目のIT社員として
   URLを開いてから画面が出るまでを1ステップずつ進めたり戻したりしたい
