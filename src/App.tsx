@@ -8,29 +8,29 @@ import { useState } from "react";
 
 function App() {
 
-  // function nextButton() {
-  //   if (true) {
-  //     return <Button variant="contained" >次へ</Button>;
-  //   }
-  //   return <Button variant="contained" disabled>次へ</Button>;
-  // }
+  function nextButton() {
+    if (step < stepDNS.length) {
+      return <Button variant="contained" >次へ</Button>;
+    }
+    return <Button variant="contained" disabled>次へ</Button>;
+  }
 
 
-  // const [step, setStep] = useState('');
+  const [step, setStep] = useState(0);
 
-  // function handleStepChange(e) {
-  //   setStep(e.target.value);
-  // }
+  function handleStepChange(e: React.ChangeEvent<HTMLSelectElement>) {
+    setStep(Number(e.target.value));
+  }
 
   interface Step {
     stepName: string;
-    number: string;
+    index: number;
     // figure: string;
     // description:string;
   }
   const stepDNS: Step[] = [
-    { stepName: "DNS：キャッシュDNSサーバにIPアドレスを問い合わせる", number: "1" },
-    { stepName: "DNS：ルートネームサーバに問い合わせる", number: "2" }
+    { stepName: "DNS：キャッシュDNSサーバにIPアドレスを問い合わせる", index: 1 },
+    { stepName: "DNS：ルートネームサーバに問い合わせる", index: 2 }
   ];
   interface Stage {
     stageName: string;
@@ -48,8 +48,8 @@ function App() {
     >
       {stage.steps.map(step =>
         <option
-          key={step.number}
-          value={step.number}
+          key={step.index}
+          value={step.index}
           label={step.stepName}
         />
       )}
@@ -66,7 +66,7 @@ function App() {
       </p>
 
       <FormControl style={{ margin: '16px 0' }} >
-        <select aria-label="ステップ選択" style={{ width: '100%' }}>
+        <select aria-label="ステップ選択" style={{ width: '100%' }} onChange={handleStepChange}>
           {stageItems}
         </select>
       </FormControl>
@@ -77,7 +77,7 @@ function App() {
         <p>DNSの説明用のテキスト</p>
       </section>
       <Button variant="contained" disabled>前へ</Button>
-      {/* {nextButton()} */}
+      {nextButton()}
     </main>
   )
 }
