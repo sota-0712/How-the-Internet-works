@@ -97,6 +97,13 @@ function App() {
     return <Button variant="contained" disabled>次へ</Button>;
   }
 
+  function prevButton() {
+    if (step > 0) {
+      return <Button variant="contained" onClick={() => setStep (step - 1)}>前へ</Button>;
+    }
+    return <Button variant="contained" disabled>前へ</Button>;
+  }
+
   return (
     <main style={{ maxWidth: 720, margin: '0 auto', padding: '32px 16px' }}>
       <h1>インターネットの仕組み</h1>
@@ -116,7 +123,7 @@ function App() {
       <section aria-label="説明">
         <p>{allSteps[step].description}</p>
       </section>
-      <Button variant="contained" disabled>前へ</Button>
+      {prevButton()}
       {nextButton()}
     </main>
   )
