@@ -3,8 +3,6 @@ import Button from "@mui/material/Button";
 import { useState } from "react";
 
 
-const [step, setStep] = useState(0);
-
 interface Step {
   stepName: string;
   index: number;
@@ -32,6 +30,8 @@ const stages: Stage[] = [
 ];
 
 
+const allSteps = stages.flatMap(stage => stage.steps);
+
 const stageItems = stages.map(stage =>
   <optgroup
     key={stage.index}
@@ -48,16 +48,20 @@ const stageItems = stages.map(stage =>
 
 function App() {
 
+const [step, setStep] = useState(0);
+
+  function handleStepChange(e: React.ChangeEvent<HTMLSelectElement>) {
+    setStep(Number(e.target.value));
+  }
+
   function nextButton() {
-    if (step < stepDNS.length) {
+    if (step < allSteps.length - 1) {
       return <Button variant="contained" >次へ</Button>;
     }
     return <Button variant="contained" disabled>次へ</Button>;
   }
 
-  function handleStepChange(e: React.ChangeEvent<HTMLSelectElement>) {
-    setStep(Number(e.target.value));
-  }
+
 
   return (
     <main style={{ maxWidth: 720, margin: '0 auto', padding: '32px 16px' }}>
