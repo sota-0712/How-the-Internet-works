@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" width="720" height="420" role="img">
+  <title>PCがキャッシュDNSサーバに example.com のIPアドレスを問い合わせる</title>
+
+  <style>
+    svg { --bg:#f6f7fb; --card:#ffffff; --ink:#1f1d24; --muted:#6b6375; --line:#d9d8e0;
+          --body:#ffffff; --edge:#3a3a48; --screen:#e8eefc;
+          --app:#2563eb; --tls:#9333ea; --tcp:#059669; }
+    @media (prefers-color-scheme: dark) {
+      svg { --bg:#1c1d24; --card:#24262f; --ink:#f3f2f5; --muted:#9ca3af; --line:#3a3c48;
+            --body:#2c2e39; --edge:#c9c9d4; --screen:#1e2a44;
+            --app:#60a5fa; --tls:#c084fc; --tcp:#34d399; }
+    }
+    text { font-family: system-ui, 'Hiragino Sans', 'Noto Sans JP', sans-serif; fill: var(--ink); }
+    .bg { fill: var(--bg); }
+    .dots circle { fill: var(--line); }
+    .body { fill: var(--body); stroke: var(--edge); stroke-width: 2; }
+    .screen { fill: var(--screen); stroke: var(--edge); stroke-width: 1.5; }
+    .edge { stroke: var(--edge); stroke-width: 2; fill: none; }
+    .edge-fill { fill: var(--edge); }
+    .label { font-size: 14px; font-weight: 600; text-anchor: middle; }
+    .sub { font-size: 12px; fill: var(--muted); text-anchor: middle; }
+    .idle { opacity: .32; }
+    .msg { stroke-width: 3; fill: none; stroke-linecap: round; }
+    .msg.app { stroke: var(--app); } .msg.tls { stroke: var(--tls); } .msg.tcp { stroke: var(--tcp); }
+    .msg.wait { stroke: var(--muted); stroke-dasharray: 4 6; stroke-width: 2; }
+    .pill { fill: var(--card); stroke-width: 1.5; }
+    .pill.app { stroke: var(--app); } .pill.tls { stroke: var(--tls); } .pill.tcp { stroke: var(--tcp); }
+    .pill.wait { stroke: var(--line); }
+    .pilltext { font-size: 13px; font-weight: 600; text-anchor: middle; }
+    .pilltext.app { fill: var(--app); } .pilltext.tls { fill: var(--tls); } .pilltext.tcp { fill: var(--tcp); }
+    .pilltext.wait { fill: var(--muted); font-weight: 400; }
+    .pipe-tcp { fill: none; stroke: var(--tcp); stroke-opacity: .25; stroke-width: 40; stroke-linecap: round; }
+    .pipe-tls { fill: none; stroke: var(--tls); stroke-opacity: .5; stroke-width: 22; stroke-linecap: round; }
+    .chip { stroke: none; }
+    .chip.app { fill: var(--app); } .chip.tls { fill: var(--tls); } .chip.tcp { fill: var(--tcp); }
+    .legend { font-size: 12px; fill: var(--muted); }
+    .title { font-size: 15px; font-weight: 700; }
+    .page-h { fill: var(--ink); } .page-p { fill: var(--line); }
+    .note { font-size: 12px; fill: var(--muted); }
+  </style>
+  <defs>
+    <!-- 部品: PC（ブラウザ） 80x80 -->
+    <symbol id="part-pc" viewBox="0 0 80 80">
+      <rect class="body" x="4" y="6" width="72" height="50" rx="6"/>
+      <rect class="screen" x="10" y="12" width="60" height="38" rx="3"/>
+      <rect class="edge-fill" x="10" y="12" width="60" height="7" rx="2"/>
+      <circle cx="15" cy="15.5" r="1.6" fill="var(--body)"/><circle cx="20" cy="15.5" r="1.6" fill="var(--body)"/>
+      <path class="edge" d="M34 56 L32 68 M46 56 L48 68"/>
+      <rect class="body" x="22" y="68" width="36" height="6" rx="3"/>
+    </symbol>
+    <!-- 部品: サーバ（共通の箱） 80x80 -->
+    <symbol id="part-server" viewBox="0 0 80 80">
+      <rect class="body" x="14" y="4" width="52" height="72" rx="6"/>
+      <g class="edge"><path d="M14 28 H66 M14 52 H66"/></g>
+      <g class="edge-fill">
+        <rect x="22" y="13" width="22" height="5" rx="2"/><rect x="22" y="37" width="22" height="5" rx="2"/><rect x="22" y="61" width="22" height="5" rx="2"/>
+      </g>
+      <circle cx="56" cy="15.5" r="3" fill="var(--tcp)"/><circle cx="56" cy="39.5" r="3" fill="var(--tcp)"/><circle cx="56" cy="63.5" r="3" fill="var(--tcp)"/>
+    </symbol>
+    <!-- 矢じり（層ごとの色） -->
+    <marker id="arrow-app" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--app)"/></marker>
+    <marker id="arrow-tls" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--tls)"/></marker>
+    <marker id="arrow-tcp" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--tcp)"/></marker>
+    <marker id="arrow-wait" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker>
+    <pattern id="dot-grid" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="var(--line)"/></pattern>
+  </defs>
+  <rect class="bg" width="720" height="420" rx="16"/>
+  <rect fill="url(#dot-grid)" width="720" height="420" rx="16" opacity=".6"/>
+  <rect x="24" y="22" width="58" height="26" rx="13" class="chip app"/>
+  <text x="53.0" y="40" class="pilltext" style="fill:#fff">DNS</text>
+  <text x="94" y="40" class="title">IPアドレスを問い合わせる</text>
+  <g id="actor-pc">
+    <use href="#part-pc" x="90" y="250" width="80" height="80"/>
+    
+    <text x="130" y="350" class="label">あなたのPC</text>
+    <text x="130" y="367" class="sub">ブラウザ</text>
+  </g>
+  <g id="actor-cache">
+    <use href="#part-server" x="320" y="80" width="80" height="80"/>
+    <rect x="390" y="76" width="40" height="18" rx="9" class="pill wait"/><text x="410" y="89" class="sub" style="font-weight:700">DNS</text>
+    <text x="360" y="180" class="label">キャッシュDNSサーバ</text>
+    <text x="360" y="197" class="sub">プロバイダや社内</text>
+  </g>
+  <g id="actor-root" class="idle">
+    <use href="#part-server" x="560" y="80" width="80" height="80"/>
+    <rect x="630" y="76" width="40" height="18" rx="9" class="pill wait"/><text x="650" y="89" class="sub" style="font-weight:700">root</text>
+    <text x="600" y="180" class="label">ルートネームサーバ</text>
+    <text x="600" y="197" class="sub">DNSの頂点</text>
+  </g>
+  <g id="actor-web" class="idle">
+    <use href="#part-server" x="560" y="250" width="80" height="80"/>
+    <rect x="630" y="246" width="40" height="18" rx="9" class="pill wait"/><text x="650" y="259" class="sub" style="font-weight:700">www</text>
+    <text x="600" y="350" class="label">Webサーバ</text>
+    <text x="600" y="367" class="sub">example.com</text>
+  </g>
+  <line x1="166" y1="244" x2="312" y2="126" class="msg app" marker-end="url(#arrow-app)"/>
+  <rect x="100" y="221.0" width="230" height="28" rx="14" class="pill app"/>
+  <text x="215.0" y="240.0" class="pilltext app">example.com のIPアドレスは？</text>
+  <g id="legend">
+    <g><rect x="24" y="390" width="14" height="14" rx="4" class="chip app"/><text x="44" y="402" class="legend">アプリケーション層（DNS・HTTP）</text></g>
+    <g opacity=".35"><rect x="293.79999999999995" y="390" width="14" height="14" rx="4" class="chip tls"/><text x="313.79999999999995" y="402" class="legend">TLS（暗号化）</text></g>
+    <g opacity=".35"><rect x="429.4" y="390" width="14" height="14" rx="4" class="chip tcp"/><text x="449.4" y="402" class="legend">トランスポート層（TCP）</text></g>
+  </g>
+</svg>

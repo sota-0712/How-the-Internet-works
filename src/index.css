@@ -22,3 +22,14 @@
 body {
   margin: 0;
 }
+
+/* 図（SVG）は幅 720 で描いているので、画面が狭いときは親の幅に合わせて縮める */
+figure {
+  margin: 16px 0;
+}
+
+figure img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
