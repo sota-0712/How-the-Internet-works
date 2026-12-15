@@ -92,12 +92,10 @@ function App() {
 
   function nextButton() {
     if (step < allSteps.length - 1) {
-      return <Button variant="contained" >次へ</Button>;
+      return <Button variant="contained" onClick={() => setStep (step + 1)}>次へ</Button>;
     }
     return <Button variant="contained" disabled>次へ</Button>;
   }
-
-
 
   return (
     <main style={{ maxWidth: 720, margin: '0 auto', padding: '32px 16px' }}>
@@ -108,7 +106,7 @@ function App() {
       </p>
 
       <FormControl style={{ margin: '16px 0' }} >
-        <select aria-label="ステップ選択" style={{ width: '100%' }} onChange={handleStepChange}>
+        <select aria-label="ステップ選択" style={{ width: '100%' }} value={step} onChange={handleStepChange}>
           {stageItems}
         </select>
       </FormControl>
