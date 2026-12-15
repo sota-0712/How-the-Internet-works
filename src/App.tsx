@@ -24,10 +24,29 @@ const stepDNS: Step[] = [
   }
 ];
 
+const stepTCP: Step[] = [
+  {
+    stepName: "TCP：コネクション確立",
+    index: 2,
+    figure: "https://react.dev/images/docs/scientists/MK3eW3Am.jpg",
+    description: "TCPコネクションが確立されます。"
+  }
+];
+
+const stepTLS: Step[] = [
+  {
+    stepName: "TLS：接続開始",
+    index: 3,
+    figure: "https://react.dev/images/docs/scientists/MK3eW3Am.jpg",
+    description: "クライアントがサーバーへ ClientHello を送信します。"
+  }
+];
+
+
 const stepResponse: Step[] = [
   {
     stepName: "描画：トップページが表示される",
-    index: 2,
+    index: 4,
     figure: "https://react.dev/images/docs/scientists/MK3eW3Am.jpg",
     description: "見たいページが表示されます。"
   }
@@ -41,7 +60,9 @@ interface Stage {
 
 const stages: Stage[] = [
   { stageName: "DNS", steps: stepDNS, index: 0 },
-  { stageName: "描画", steps: stepResponse, index: 1 }
+  { stageName: "TCP", steps: stepTCP, index: 1 },
+  { stageName: "TLS", steps: stepTLS, index: 2 },
+  { stageName: "描画", steps: stepResponse, index: 3 }
 ];
 
 
@@ -92,7 +113,7 @@ function App() {
         </select>
       </FormControl>
       <figure>
-        <img src= {allSteps[step].figure}/>
+        <img src={allSteps[step].figure} />
       </figure>
       <section aria-label="説明">
         <p>{allSteps[step].description}</p>
