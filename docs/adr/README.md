@@ -40,3 +40,4 @@
 | [0002](0002-zoom-direction.md) | ズームの向きと意味 | 採用 |
 | [0003](0003-gherkin-language.md) | Gherkin のキーワードは英語、本文は日本語 | 採用 |
 | [0004](0004-wip-tag.md) | ステップ定義のないシナリオは `@wip` で外す | 採用 |
+| [0006](0006-ui-library-mui.md) | UI ライブラリに MUI を使う | 採用 |
