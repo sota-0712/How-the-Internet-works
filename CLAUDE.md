@@ -51,6 +51,7 @@ Claude Code がこのリポジトリで作業するときの前提とルール�
 ## 技術スタック
 
 - TypeScript + React 19 + Vite（[ADR 0001](docs/adr/0001-tech-stack.md)）。バックエンドは未決（Java か Go）。第1サイクルは静的サイト。
+- MUI（`@mui/material`、画面の部品。[ADR 0006](docs/adr/0006-ui-library-mui.md)）
 - Storybook 10（部品づくり、`src/**/*.stories.tsx`。a11y アドオンあり）
 - Vitest（単体テスト `src/**/*.test.ts(x)`、Storybook のストーリーもテストとして実行）
 - Playwright + playwright-bdd（E2E、`features/`）
